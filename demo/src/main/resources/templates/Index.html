@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NavBar</title>
+    <!-- Use Thymeleaf syntax to load the CSS file from the static folder -->
+    <link rel="stylesheet" th:href="@{/css/navstyle.css}">
+     <style>
+    
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+        <li><a href="#" th:href="@{/}">Home</a></li>
+        <li><a href="#" th:href="@{/login}">login</a></li>
+        <li><a href="#" th:href="@{/products}">Products</a></li>
+        <li><a href="#" th:href="@{/about}">About</a></li>
+        <li><a href="#" th:href="@{/}">logout</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

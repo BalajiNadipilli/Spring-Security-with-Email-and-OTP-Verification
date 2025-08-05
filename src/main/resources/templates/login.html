@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Login Page</title>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+      <script src="https://www.google.com/recaptcha/api.js"></script>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<style>
+    /* Style for the message */
+    .error-message {
+        color: red;
+    }
+    .success-message {
+        color: green;
+    }
+</style>
+
+
+
+<body>
+    <section>
+    <form th:action="@{/login}" method="post">
+        <div class="inputbox">
+            <ion-icon name="mail-outline"></ion-icon>
+            <input type="email" name="username" required> <!-- Change name="email" to name="username" -->
+            <label for="">Email</label>
+        </div>
+        <div class="inputbox">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <input type="password"  id="password" name="password" required>
+            <label for="">Password</label>
+        </div>
+       
+ 		 
+          <div class="g-recaptcha" th:data-sitekey="${secretKey}"></div>
+        
+        
+        
+        <button>Login</button>
+        <div class="register">
+            <p>Don't have an account? <a th:href="@{/signup}">Signup</a></p>
+        </div>
+    </form>
+    
+    
+
+    <p th:if="${message != null}" th:text="${message}" class="error-message"></p>
+    </section>
+</body>
+</html>

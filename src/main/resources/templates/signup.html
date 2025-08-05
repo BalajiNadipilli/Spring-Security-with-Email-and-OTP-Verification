@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    
+    <title>FitFocusGym - Signup</title>
+    <style>
+        :root {
+            --primary-color: #ff4d4d;
+            --secondary-color: #333333;
+            --accent-color: #ffd700;
+            --text-color: #333;
+            --text-light: #f5f5f5;
+            --bg-color: #f9f9f9;
+            --border-radius: 8px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .form-section {
+            flex: 1;
+            padding: 40px;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .hero-section {
+            flex: 1.2;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/api/placeholder/800/600') center/cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        
+        .logo span {
+            color: var(--secondary-color);
+        }
+        
+        h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            background-color: #f5f5f5;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.2);
+        }
+        
+       
+        button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background-color: #e63939;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(255, 77, 77, 0.3);
+}
+
+button:disabled {
+    background-color: #ddd; /* Lighter color when disabled */
+    color: #aaa; /* Lighter text color */
+    cursor: not-allowed; /* Change cursor to indicate button is disabled */
+    box-shadow: none; /* Remove shadow when disabled */
+}
+
+button:disabled:hover {
+    background-color: #ddd; /* Disable hover effect */
+}
+        
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+        
+        .success {
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #4CAF50;
+        }
+        
+        .error {
+            background-color: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            position: relative;
+        }
+        
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+        
+        .hero-text {
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .benefits {
+            margin-top: 40px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-icon {
+            background-color: var(--accent-color);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .form-section, .hero-section {
+                padding: 30px;
+            }
+            
+            .hero-section {
+                min-height: 400px;
+            }
+            
+            .hero-title {
+                font-size: 32px;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .form-section, .hero-section {
+                padding: 20px;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+
+<script>
+$(document).ready(function() {
+    // Initially disable the signup button
+    $('#signupBtn').prop('disabled', true);
+});
+
+function sendOtp() {
+    const email = document.getElementById("email").value;
+
+    $.ajax({
+        url: '/generaterOtp',
+        method: 'GET',
+        data: { email: email },
+        success: function (resp) {
+            alert("OTP sent to your email.");
+        },
+        error: function () {
+            alert("Error sending OTP.");
+        }
+    });
+}
+
+//Function to verify the OTP
+function verifyOtp() {
+    const email = document.getElementById("email").value;
+    const otp = document.getElementById("otp").value;
+
+    // Disable the button while verifying OTP
+    $('#signupBtn').prop('disabled', true); // Disable signup button during OTP verification
+
+    $.ajax({
+        url: '/verifyOtp',
+        method: 'GET',
+        data: { email: email, otp: otp },
+        success: function(resp) {
+            if (resp == 200) {
+                alert("OTP is verified successfully");
+                // Enable the button after OTP verification success
+                $('#signupBtn').prop('disabled', false); // Enable signup button
+            } else if (resp == 500) {
+                alert("Timeout occurred. Please try again.");
+            } else if (resp == 400) {
+                alert("Invalid OTP. Please check and try again.");
+            }
+        },
+        error: function() {
+            alert("Error verifying OTP.");
+        }
+    });
+}
+</script>
+
+
+
+
+<body>
+
+
+    <div class="container">
+        <div class="form-section">
+            <div class="logo">FIT<span>focus</span></div>
+            <h2>Join Our Fitness Community</h2>
+            <form th:action="@{/signup}" method="post">
+            
+    <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="yourname@example.com" onchange="sendOtp();" />
+    </div>
+                       
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="John Doe"/>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Create a secure password"/>
+                </div>
+                <!-- Role Selection -->
+                <div class="form-group">
+                    <label for="role">Membership Type</label>
+                    <select name="role" id="role">
+                        <option value="USER">Userr</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+        <label>OTP</label>
+        <input type="text" id="otp" placeholder="Enter OTP" />
+         <p th:text="${message}"></p>
+        <button type="button" onclick="verifyOtp()">Verify OTP</button>
+    </div>
+                
+  	
+                <div>
+                    <button type="submit" id="signupBtn" disabled>Start Your Fitness Journey</button>
+                </div>
+            </form>
+            <div th:if="${message}" class="message" th:classappend="${message.contains('success') ? 'success' : 'error'}">
+                <p th:text="${message}"></p>
+            </div>
+        </div>
+        
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Transform Your Body, Transform Your Life</h1>
+                <p class="hero-text">Join Fitfocus Gym today and get access to state-of-the-art equipment, expert trainers, and a supportive community dedicated to helping you achieve your fitness goals.</p>
+                
+                <div class="benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div>24/7 Access to All Facilities</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div>Personal Training Sessions</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div>Group Fitness Classes Included</div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div>Nutrition Planning & Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
